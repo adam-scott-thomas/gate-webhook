@@ -5,10 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gate-webhook"
 version = "0.1.0"
-description = "Webhook notifications for Maelstrom Gate events — zero dependencies"
+description = "Webhook notifications for Maelstrom Gate events"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
-# NO external dependencies — stdlib only
+dependencies = [
+    "maelstrom-gate>=0.1.0",
+]
+# Depends on maelstrom-gate (for zone() — single source of truth per
+# SPEC.md Section 5). Otherwise stdlib only.
 
 [project.scripts]
 gate-webhook = "gate_webhook.__main__:main"

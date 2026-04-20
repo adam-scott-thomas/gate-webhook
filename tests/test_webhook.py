@@ -6,6 +6,7 @@ import time
 import unittest
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
+from maelstrom_gate import zone as _zone_from_mode
 from gate_webhook.events import GateSnapshot, GateEvent, detect_events, snapshot_from_filter
 from gate_webhook.dispatcher import WebhookDispatcher, WebhookTarget
 from gate_webhook.watcher import GateWatcher
@@ -25,7 +26,7 @@ class MockGateHandler(BaseHTTPRequestHandler):
             self._json(200, {"registered": len(body.get("tools", []))})
         elif self.path == "/v1/filter":
             mode = body.get("mode", 0.0)
-            zone = "normal" if mode <= 0.35 else "elevated" if mode <= 0.65 else "crisis"
+            zone = _zone_from_mode(mode)
             visible, suppressed = [], []
             for t in _mock_tools:
                 cls = t.get("execution_class", "read_only")

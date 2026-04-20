@@ -11,6 +11,8 @@ import json
 import time
 from dataclasses import dataclass, field
 
+from maelstrom_gate import zone as _zone
+
 
 @dataclass
 class GateEvent:
@@ -43,14 +45,6 @@ class GateSnapshot:
     visible: list[str] = field(default_factory=list)
     suppressed: list[str] = field(default_factory=list)
     timestamp: float = 0.0
-
-
-def _zone(mode: float) -> str:
-    if mode <= 0.35:
-        return "normal"
-    if mode <= 0.65:
-        return "elevated"
-    return "crisis"
 
 
 def detect_events(prev: GateSnapshot | None, curr: GateSnapshot) -> list[GateEvent]:
