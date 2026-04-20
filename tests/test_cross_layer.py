@@ -32,7 +32,7 @@ def _gate_snapshot(mode: float) -> GateSnapshot:
     result = gate.filter(mode)
     return GateSnapshot(
         mode=result.mode,
-        mode_zone=result.mode_status,
+        mode_zone=result.mode_zone,
         visible=[t.name for t in result.visible],
         suppressed=[t.name for t in result.suppressed],
         timestamp=time.time(),
