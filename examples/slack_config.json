@@ -1,0 +1,36 @@
+{
+  "_description": "Example gate-webhook configuration for Slack notifications",
+  "_usage": "python -m gate_webhook --server http://localhost:8090 --webhook https://hooks.slack.com/services/YOUR/WEBHOOK/URL",
+
+  "gate_server": "http://localhost:8090",
+  "poll_interval_seconds": 5,
+  "mode": 0.5,
+
+  "webhooks": [
+    {
+      "url": "https://hooks.slack.com/services/<your-team-id>/<your-channel-id>/<your-webhook-token>",
+      "events": ["mode_zone_change", "tool_suppressed"],
+      "description": "Slack #gate-alerts — zone changes and suppressions only"
+    },
+    {
+      "url": "https://events.pagerduty.com/v2/enqueue",
+      "events": ["mode_zone_change"],
+      "headers": {
+        "X-Routing-Key": "YOUR_PAGERDUTY_ROUTING_KEY"
+      },
+      "description": "PagerDuty — mode zone changes trigger incident"
+    },
+    {
+      "url": "http://localhost:9090/gate-events",
+      "events": [],
+      "description": "Local collector — receives ALL events (empty filter = all)"
+    }
+  ],
+
+  "notes": [
+    "gate-webhook polls gate-server's /v1/filter endpoint at the configured interval",
+    "Events are detected by comparing successive filter snapshots",
+    "Webhooks receive JSON POST with Content-Type: application/json and X-Gate-Event header",
+    "Failed deliveries are retried once (configurable via max_retries)"
+  ]
+}
