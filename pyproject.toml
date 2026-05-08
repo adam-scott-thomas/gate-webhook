@@ -9,9 +9,9 @@ description = "Webhook notifications for Maelstrom Gate events"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
 dependencies = [
-    "maelstrom-gate>=0.1.0",
+    "gate-keeper>=1.0.0",
 ]
-# Depends on maelstrom-gate (for zone() — single source of truth per
+# Depends on gate-keeper (for zone() — single source of truth per
 # SPEC.md Section 5). Otherwise stdlib only.
 
 [project.scripts]

@@ -4,7 +4,7 @@
 [![tests](https://img.shields.io/badge/tests-17_passing-brightgreen)]()
 [![license](https://img.shields.io/badge/license-Apache_2.0-green)]()
 
-> Event notifications for Maelstrom Gate. Polls gate-server, fires webhooks on
+> Event notifications for Gatekeeper. Polls gate-server, fires webhooks on
 > change.
 
 A long-running watcher that snapshots gate state, diffs against the previous
@@ -79,8 +79,8 @@ compliance bridge.
 
 ## How it fits
 
-Layer 3 (observability) in [Maelstrom Gate](https://github.com/adam-scott-thomas/maelstrom-gate).
-Depends on `maelstrom-gate`. Consumes `gate-server`. Optionally feeds
+Layer 3 (observability) in [Gatekeeper](https://github.com/adam-scott-thomas/gate-keeper).
+Depends on `gate-keeper`. Consumes `gate-server`. Optionally feeds
 `gate-compliance`.
 
 ## License

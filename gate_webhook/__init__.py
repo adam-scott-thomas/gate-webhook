@@ -1,4 +1,4 @@
-"""gate-webhook — event notifications for Maelstrom Gate.
+"""gate-webhook — event notifications for Gatekeeper.
 
 Polls gate-server, detects changes, fires webhooks. Zero dependencies.
 

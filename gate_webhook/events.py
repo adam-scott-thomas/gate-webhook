@@ -11,7 +11,7 @@ import json
 import time
 from dataclasses import dataclass, field
 
-from maelstrom_gate import zone as _zone
+from gatekeeper import zone as _zone
 
 
 @dataclass

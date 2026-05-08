@@ -6,7 +6,7 @@ import time
 import unittest
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
-from maelstrom_gate import zone as _zone_from_mode
+from gatekeeper import zone as _zone_from_mode
 from gate_webhook.events import GateSnapshot, GateEvent, detect_events, snapshot_from_filter
 from gate_webhook.dispatcher import WebhookDispatcher, WebhookTarget
 from gate_webhook.watcher import GateWatcher

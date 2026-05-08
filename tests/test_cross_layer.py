@@ -18,7 +18,7 @@ from gate_webhook.dispatcher import WebhookDispatcher, WebhookTarget, DeliveryRe
 
 def _gate_snapshot(mode: float) -> GateSnapshot:
     """Build a snapshot from a real gate-core filter at the given mode."""
-    from maelstrom_gate import Gate, Tool
+    from gatekeeper import Gate, Tool
 
     gate = Gate()
     gate.add_tools([
